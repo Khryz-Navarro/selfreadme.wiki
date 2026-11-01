@@ -175,11 +175,11 @@ To count a different deployment separately, change `VISITS_KEY`.
 
 The **Feedback** button fixed to the bottom-right corner (`src/landing/Feedback.tsx`) opens a dialog that emails the developer through [FormSubmit](https://formsubmit.co), a free form-to-email service that needs no backend.
 
-- The form sends JSON to `https://formsubmit.co/ajax/<address>`: the type (Bug, Idea or Other), the message, an optional reply email (FormSubmit uses a field named `email` as the reply-to), and the page address, browser, viewport, screen size and language.
+- The form sends JSON to `https://formsubmit.co/ajax/<alias>`: the type (Bug, Idea or Other), the message, an optional reply email (FormSubmit uses a field named `email` as the reply-to), and the page address, browser, viewport, screen size and language.
 - `_subject` sets the email subject, `_template: "table"` formats it, and the hidden `_honey` field is a honeypot: FormSubmit drops submissions where a bot filled it in.
 - A response counts as sent only when it's OK **and** `success` is `"true"`. Anything else, including a form that hasn't been activated yet, shows an error and keeps the message so the visitor can try again.
 - **Activation:** the first submission to a new address makes FormSubmit email an activation link to that inbox. Nothing is delivered until it's clicked.
-- **Hiding the address:** after activation, FormSubmit also sends a random alias. Replace the address in `FEEDBACK_URL` with it so the inbox isn't visible in the page's code.
+- **Hiding the address:** after activation, FormSubmit issues a random alias for the inbox. `FEEDBACK_URL` uses that alias instead of the email address, so the address never appears in the page's code. If the inbox changes, activate the new address and swap in its alias.
 
 ## Styling
 
