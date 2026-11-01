@@ -24,6 +24,12 @@ The preview does load images from other services, the same ones your finished pr
 
 The site also counts its own visits for the **Site visits** tile at the bottom of the page: once per browser session, it adds one to a public counter on [Abacus](https://jasoncameron.dev/abacus/). That request carries no cookies and nothing you've typed.
 
+If you use the **Feedback** button, your message, the optional email you give, your browser, screen size and the page address are emailed to the developer through [FormSubmit](https://formsubmit.co). Nothing from your profile is included.
+
+### How do I report a bug or send feedback?
+
+Click **Feedback** in the bottom-right corner of the page. Pick Bug, Idea or Other, write your message, and add your email if you'd like a reply. It goes straight to the developer's inbox. You can also [open an issue](https://github.com/Khryz-Navarro/selfreadme/issues) on GitHub.
+
 ### Can I use it on another device?
 
 Not with your saved work yet: the profile lives in one browser and isn't synced. Your downloaded `README.md` works anywhere. Moving a profile between devices is on the [roadmap](Roadmap).

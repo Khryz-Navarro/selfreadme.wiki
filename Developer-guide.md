@@ -9,6 +9,7 @@ Selfreadme is a client-only single-page app: one HTML page, no backend, no accou
 - [Saving and migrating profiles](#saving-and-migrating-profiles)
 - [The README preview](#the-readme-preview)
 - [The visit counter](#the-visit-counter)
+- [The feedback form](#the-feedback-form)
 - [Styling](#styling)
 - [Adding a new section](#adding-a-new-section)
 - [Testing and linting](#testing-and-linting)
@@ -169,6 +170,16 @@ The **Site visits** tile at the bottom of the page (`VisitCounter` in `src/landi
 - Abacus keeps a counter for six months after its last use, and allows 30 requests per 10 seconds per visitor.
 
 To count a different deployment separately, change `VISITS_KEY`.
+
+## The feedback form
+
+The **Feedback** button fixed to the bottom-right corner (`src/landing/Feedback.tsx`) opens a dialog that emails the developer through [FormSubmit](https://formsubmit.co), a free form-to-email service that needs no backend.
+
+- The form sends JSON to `https://formsubmit.co/ajax/<address>`: the type (Bug, Idea or Other), the message, an optional reply email (FormSubmit uses a field named `email` as the reply-to), and the page address, browser, viewport, screen size and language.
+- `_subject` sets the email subject, `_template: "table"` formats it, and the hidden `_honey` field is a honeypot: FormSubmit drops submissions where a bot filled it in.
+- A response counts as sent only when it's OK **and** `success` is `"true"`. Anything else, including a form that hasn't been activated yet, shows an error and keeps the message so the visitor can try again.
+- **Activation:** the first submission to a new address makes FormSubmit email an activation link to that inbox. Nothing is delivered until it's clicked.
+- **Hiding the address:** after activation, FormSubmit also sends a random alias. Replace the address in `FEEDBACK_URL` with it so the inbox isn't visible in the page's code.
 
 ## Styling
 
